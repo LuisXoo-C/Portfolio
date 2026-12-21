@@ -75,4 +75,14 @@ import { certificates } from "../data/certifications.js";
             window.closeAllCertsModal();
         }
     });
+
+    // Cerrar con tecla Escape
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            const modal = document.getElementById('all-certs-modal');
+            if (modal && !modal.classList.contains('hidden')) {
+                window.closeAllCertsModal();
+            }
+        }
+    });
 </script>

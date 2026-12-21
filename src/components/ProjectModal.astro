@@ -1,44 +1,46 @@
-<dialog id="project-modal" class="bg-neutral-900 text-white rounded-3xl border border-neutral-700 shadow-2xl p-0 w-full max-w-4xl backdrop:bg-black/80 m-auto">
+<div id="project-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 backdrop-blur-sm opacity-0 transition-opacity duration-300 p-3 sm:p-4">
+    <div id="project-modal-container" class="bg-neutral-900 text-white rounded-2xl md:rounded-3xl border border-neutral-700 shadow-2xl p-0 w-full max-w-4xl max-h-[90vh] overflow-y-auto relative flex flex-col transform scale-95 transition-transform duration-300">
 
-    <div class="relative h-48 w-full overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-t from-neutral-900 to-transparent z-10"></div>
-        <img id="modal-img" src="" alt="Project Header" class="w-full h-full object-cover opacity-50">
-        <button id="close-modal" class="absolute top-4 right-4 z-20 bg-black/50 p-2 rounded-full hover:bg-white/20 transition text-white">
-            ✕
-        </button>
-    </div>
-
-    <div class="p-8 -mt-10 relative z-20">
-        <div class="flex flex-wrap gap-2 mb-4" id="modal-tags">
+        <!-- Botón de cerrar fijo/sticky visible siempre durante el scroll -->
+        <div class="sticky top-0 z-50 flex justify-end p-3 pointer-events-none">
+            <button id="close-modal" aria-label="Cerrar modal" class="pointer-events-auto p-2.5 bg-black/70 hover:bg-neutral-800 border border-neutral-700/80 rounded-full text-neutral-300 hover:text-white backdrop-blur-md shadow-lg transition-all duration-200 hover:scale-105 active:scale-95 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
         </div>
 
-        <h2 id="modal-title" class="text-3xl md:text-4xl font-bold text-white mb-6"></h2>
+        <!-- Header con imagen de fondo -->
+        <div class="relative h-44 md:h-52 w-full overflow-hidden -mt-14 shrink-0">
+            <div class="absolute inset-0 bg-gradient-to-t from-neutral-900 via-neutral-900/60 to-transparent z-10"></div>
+            <img id="modal-img" src="" alt="Project Header" class="w-full h-full object-cover opacity-40">
+        </div>
 
-        <div id="modal-content" class="prose prose-invert max-w-none text-gray-300"></div>
+        <div class="p-5 md:p-8 -mt-10 relative z-20 flex-1">
+            <div class="flex flex-wrap gap-2 mb-4" id="modal-tags">
+            </div>
+
+            <h2 id="modal-title" class="text-2xl md:text-4xl font-bold text-white mb-6"></h2>
+
+            <div id="modal-content" class="prose prose-invert max-w-none text-gray-300"></div>
+        </div>
     </div>
-</dialog>
-
-<style>
-    dialog[open] {
-        animation: fade-in 0.3s ease-out;
-    }
-    dialog::backdrop {
-        background: rgba(0, 0, 0, 0.8);
-        backdrop-filter: blur(4px);
-    }
-    @keyframes fade-in {
-        from { opacity: 0; transform: scale(0.95); }
-        to { opacity: 1; transform: scale(1); }
-    }
-</style>
+</div>
 
 <script client:load>
     // Lógica para abrir/cerrar y rellenar datos
     const modal = document.getElementById('project-modal');
+    const modalContainer = document.getElementById('project-modal-container');
     const closeBtn = document.getElementById('close-modal');
+
+    let savedScrollPosition = 0;
 
     // Función global para abrir el modal (llamada desde los botones)
     window.openProjectModal = (project) => {
+        // Guardar la posición exacta de scroll de la página
+        savedScrollPosition = window.scrollY || document.documentElement.scrollTop;
+
         // Rellenar datos
         document.getElementById('modal-title').innerText = project.title;
         document.getElementById('modal-img').src = project.image;
@@ -49,7 +51,6 @@
         tagsContainer.innerHTML = '';
         project.tags.forEach(tag => {
             const span = document.createElement('span');
-            span.className = 'px-3 py-1 bg-white/10 rounded-full text-xs font-mono text-emerald-300 border border-emerald-500/20';
             span.className = 'px-3 py-1 rounded-full text-xs font-mono border';
             span.style.backgroundColor = 'var(--cp-tag-bg)';
             span.style.color = 'var(--cp-tag-text)';
@@ -58,29 +59,63 @@
             tagsContainer.appendChild(span);
         });
 
-        // Aplicamos variables a elementos internos del HTML del proyecto si es necesario
-        // (Por si tu detailsHTML usa clases fijas, aquí forzamos que use el acento)
+        // Asegurar que títulos h4 utilicen el acento activo
         const modalContent = document.getElementById('modal-content');
         const h4Elements = modalContent.querySelectorAll('h4');
         h4Elements.forEach(h4 => {
             h4.style.color = 'var(--cp-primary-light)';
         });
 
-        modal.showModal();
-        document.body.style.overflow = 'hidden'; // Bloquear scroll del body
-    }
+        // Resetear scroll interno del modal arriba
+        if (modalContainer) {
+            modalContainer.scrollTop = 0;
+        }
 
-    // Cerrar modal
-    closeBtn.addEventListener('click', () => {
-        modal.close();
-        document.body.style.overflow = 'auto';
-    });
+        // Mostrar overlay y activar animación
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
 
-    // Cerrar al hacer clic fuera
+        setTimeout(() => {
+            modal.classList.remove('opacity-0');
+            modalContainer.classList.remove('scale-95');
+            modalContainer.classList.add('scale-100');
+        }, 10);
+
+        // Bloquear scroll de la página de fondo sin mover el viewport
+        document.body.style.overflow = 'hidden';
+    };
+
+    const handleClose = () => {
+        modal.classList.add('opacity-0');
+        modalContainer.classList.remove('scale-100');
+        modalContainer.classList.add('scale-95');
+
+        setTimeout(() => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            const allProjectsModal = document.getElementById('all-projects-modal');
+            const isAllProjectsOpen = allProjectsModal && !allProjectsModal.classList.contains('hidden');
+            if (!isAllProjectsOpen) {
+                document.body.style.overflow = '';
+                // Restaurar posición exacta de scroll si el navegador intentó saltar
+                window.scrollTo({ top: savedScrollPosition, behavior: 'instant' });
+            }
+        }, 300);
+    };
+
+    closeBtn?.addEventListener('click', handleClose);
+
+    // Cerrar al hacer clic en el backdrop exterior
     modal.addEventListener('click', (e) => {
         if (e.target === modal) {
-            modal.close();
-            document.body.style.overflow = 'auto';
+            handleClose();
+        }
+    });
+
+    // Cerrar con tecla Escape
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+            handleClose();
         }
     });
 </script>
