@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import ProjectModal from '../components/ProjectModal.astro';
 import { projects } from '../data/projects.js';
-import { experiences } from '../data/experience.js';
+import { experiences, formatDuration } from '../data/experience.js';
 import { certificates} from "../data/certifications";
 import AllCertsModal from '../components/AllCertsModal.astro';
 import AllProjectsModal from '../components/AllProjectsModal.astro';
@@ -272,7 +272,14 @@ import { Icon } from 'astro-icon/components';
                             <div class="cp-dot absolute left-4 md:left-8 w-4 h-4 rounded-full border-4 border-[#0a0a0a] transform -translate-x-1/2"></div>
 
                             <div class="cp-card bg-gradient-to-br from-neutral-900/50 to-neutral-900/30 border border-neutral-800 rounded-2xl p-6 hover:shadow-lg transition-all group max-w-4xl">
-                                <span class="cp-text text-sm font-mono uppercase tracking-wider">{exp.period}</span>
+                                <span
+                                    class="cp-text text-sm font-mono uppercase tracking-wider"
+                                    data-dynamic-duration={exp.startDate ? 'true' : undefined}
+                                    data-start={exp.startDate}
+                                    data-base-period={exp.period}
+                                >
+                                    {exp.startDate ? `${exp.period} · ${formatDuration(exp.startDate)}` : exp.period}
+                                </span>
 
                                 {exp.roles && exp.roles.length > 0 ? (
                                     <>
@@ -589,6 +596,16 @@ import { Icon } from 'astro-icon/components';
     </div>
 
     <script>
+        import { formatDuration } from '../data/experience.js';
+
+        document.querySelectorAll('[data-dynamic-duration]').forEach((el) => {
+            const start = el.getAttribute('data-start');
+            const base = el.getAttribute('data-base-period');
+            if (start && base) {
+                el.textContent = `${base} · ${formatDuration(start)}`;
+            }
+        });
+
         const sections = document.querySelectorAll('section[id]');
         const navLinks = document.querySelectorAll('.nav-link');
         const progressBar = document.getElementById('progress-bar');

@@ -1,6 +1,24 @@
+export function formatDuration(startYM, endYM = null) {
+  const [startY, startM] = startYM.split('-').map(Number);
+  const now = new Date();
+  const [endY, endM] = endYM
+    ? endYM.split('-').map(Number)
+    : [now.getFullYear(), now.getMonth() + 1];
+
+  const totalMonths = Math.max(1, (endY - startY) * 12 + (endM - startM) + 1);
+  const years = Math.floor(totalMonths / 12);
+  const months = totalMonths % 12;
+
+  const parts = [];
+  if (years > 0) parts.push(`${years} ${years === 1 ? 'año' : 'años'}`);
+  if (months > 0) parts.push(`${months} ${months === 1 ? 'mes' : 'meses'}`);
+  return parts.join(' ');
+}
+
 export const experiences = [
   {
-    period: 'Octubre 2026 - Presente · 3 meses',
+    period: 'Octubre 2026 - Presente',
+    startDate: '2026-10',
     position: 'Ingeniero de Datos - Oficial ETL',
     company: 'Grupo Ficohsa - OE System',
     description: 'Realizando pipelines de datos para la automatización de procesos y consumo de datos con Microsoft Fabric y Azure Synapse.',
