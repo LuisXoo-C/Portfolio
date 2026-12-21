@@ -1,5 +1,15 @@
 export const experiences = [
   {
+    period: 'Octubre 2026 - Presente',
+    position: 'Ingeniero de Datos - Oficial ETL',
+    company: 'Grupo Ficohsa - OE System',
+    description: 'Realizando pipelines de datos para la automatización de procesos y consumo de datos con Microsoft Fabric y Azure Synapse.',
+    achievements: [],
+    technologies: ['Microsoft Fabric', 'Azure Synapse', 'ETL/ELT', 'Python', 'SQL', 'PySpark'],
+    references: [
+    ],
+  },
+  {
     period: 'Mayo 2026 - Presente',
     position: 'Ingeniero de datos - Práctica Profesional',
     company: 'Grupo Vesta - Vesta Customs S.A.',
@@ -32,17 +42,29 @@ export const experiences = [
 
   },
   {
-    period: 'Enero 2024 - Mayo 2025',
-    position: 'DBA & Desarrollador IoT Principal',
+    period: 'Enero 2024 - Mayo 2025 · 1 año 5 meses',
+    position: 'Desarrollador Principal de IoT & DBA',
     company: 'Logix-UET / Logix GPS',
-    description: 'Asumí la responsabilidad total de los desarrollos del núcleo de negocio de la empresa. Desarrollé y migré todos los procesos empíricos hacia estándares de ingeniería de software profesionalizando el ecosistema IoT desde la arquitectura hasta el despliegue final.',
-    achievements: [
-      'Estandaricé el SDLC migrando flujos empíricos a estándares de ingeniería de software.',
-      'Códigos optimizados, logrando eliminar por más de la mitad el consumo de ancho de banda. DISMINUYENDO los costos operativos.',
-      'Eliminé años de deuda técnica mediante la refactorización de código legado y la implementación de patrones de diseño.',
-      'Implementé estándares de control de versiones y documentación técnica (macro/micro).',
-      'Diseñé arquitecturas de datos robustas que permitieron la expansión y el crecimiento del parque de dispositivos IoT activos de la organización',
-      'Logré un incrementando en la velocidad de entrega y fiabilidad de los proyectos.'
+    roles: [
+      {
+        title: 'Desarrollador Principal de IoT & DBA',
+        period: 'Agosto 2024 - Mayo 2025',
+        isPromotion: true,
+        description: 'Asumí la responsabilidad total de los desarrollos del núcleo de negocio de la empresa. Desarrollé y migré todos los procesos empíricos hacia estándares de ingeniería de software profesionalizando el ecosistema IoT desde la arquitectura hasta el despliegue final.',
+        achievements: [
+          'SDLC y Liderazgo: Migré procesos empíricos a estándares formales de ingeniería de software, acelerando la entrega y fiabilidad de los proyectos.',
+          'Arquitectura IoT: Diseñé la arquitectura de datos core que permitió la expansión masiva y escalable del parque de dispositivos IoT activos.',
+          'Optimización: Eliminé años de deuda técnica refactorizando y modernizando proyectos legados, logrando reducir en más de la mitad el consumo de datos de red y mejorando el margen financiero.',
+          'Implementé estándares de control de versiones y documentación técnica (macro/micro).'
+        ]
+      },
+      {
+        title: 'Desarrollador IoT',
+        period: 'Enero 2024 - Julio 2024',
+        isPromotion: false,
+        description: 'Rol inicial en la organización enfocado en desarrollo IoT.',
+        achievements: []
+      }
     ],
     technologies: ['C++', 'ESP32', 'Teltonika IoT', 'Git', 'Clean Architecture', 'SDLC', 'DBA - SQL', 'T-SQL'],
     references: [
