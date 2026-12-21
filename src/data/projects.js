@@ -1,4 +1,92 @@
 export const projects = [
+  // Proyecto NASA Space Apps Challenge 2026 — AgroHelper
+  {
+    id: 'agrohelper-nasa',
+    company: 'NASA INTERNATIONAL SPACE APPS CHALLENGE 2026',
+    title: 'AgroHelper — Plataforma Geoespacial Agrícola',
+    shortDescription: 'Top 4 Finalistas locales transformando datos satelitales complejos en recomendaciones claras para decidir qué y cuándo sembrar con confianza.',
+    tags: ['NASA POWER', 'Open-Meteo', 'FAO EcoCrop', 'Geospatial Data', 'Data Modeling', 'API Orchestration', 'LLM'],
+    image: '/resources/projects/agrohelper/certificado-nasa.jpg',
+    isPrivate: false,
+    stats: {
+      value: 'Top 4',
+      label: 'Finalista Local — Tegucigalpa 2026',
+      subtext: 'Equipo MAGI Runners (32 equipos)'
+    },
+    detailsHTML: `
+      <div class="space-y-6 text-gray-300 leading-relaxed text-sm md:text-base">
+        <div>
+          <h4 class="text-emerald-400 font-bold text-lg mb-2">Reconocimiento: Top 4 Finalistas Locales</h4>
+          <p>Nuestro equipo (<strong class="text-white">MAGI Runners</strong>) finalizó como <strong class="text-white">Top 4 Finalista local</strong> en el <strong class="text-white">NASA International Space Apps Challenge 2026</strong> (Tegucigalpa), compitiendo entre 32 equipos inscritos y 27 proyectos evaluados a profundidad.</p>
+        </div>
+
+        <div>
+          <h4 class="text-emerald-400 font-bold text-lg mb-2">El Desafío y la Solución</h4>
+          <p><strong class="text-white">AgroHelper</strong> es una plataforma creada para eliminar las suposiciones al momento de sembrar y ayudar a prevenir pérdidas de cultivos. Al transformar datos satelitales complejos en recomendaciones limpias y basadas en datos, la solución permite a los agricultores decidir qué y cuándo sembrar con confianza, en lugar de depender del ensayo y error.</p>
+        </div>
+
+        <div>
+          <h4 class="text-emerald-400 font-bold text-lg mb-2">Reto Técnico & Arquitectura</h4>
+          <p>Construir un producto funcional de datos geoespaciales bajo los tiempos límite de un hackathon fue una prueba intensa de <strong class="text-white">modelado de datos</strong>, <strong class="text-white">orquestación de APIs</strong> y <strong class="text-white">arquitectura de sistemas</strong>:</p>
+          <ul class="space-y-2 mt-3">
+            <li>• <strong class="text-white">Datos climáticos y satelitales:</strong> Integración en tiempo real con <strong>NASA POWER</strong> y <strong>Open-Meteo</strong> según la parcela seleccionada en mapa interactivo.</li>
+            <li>• <strong class="text-white">Base agronómica:</strong> Cruce de variables climáticas con <strong>FAO EcoCrop</strong> para determinar idoneidad de cultivos.</li>
+            <li>• <strong class="text-white">Capa de interpretación:</strong> Asistencia con <strong>LLM</strong> para traducir los indicadores técnicos en recomendaciones accionables para el agricultor.</li>
+          </ul>
+        </div>
+
+        <div class="pt-2">
+          <h4 class="text-[var(--cp-primary-light)] font-bold text-lg mb-4">Galería & Evidencia</h4>
+          <div class="space-y-6">
+            <div>
+              <div class="w-full bg-[#050505] rounded-xl border border-neutral-800 overflow-hidden hover:border-[var(--cp-border-hover)] hover:shadow-lg hover:shadow-[var(--cp-glow)] transition-all duration-300 group p-2 md:p-4">
+                <img
+                  src="/resources/projects/agrohelper/certificado-nasa.jpg"
+                  alt="Certificado Galactic Problem Solver — NASA Space Apps Challenge 2026"
+                  class="w-full max-h-[520px] object-contain mx-auto opacity-95 group-hover:opacity-100 group-hover:scale-[1.01] transition-all duration-500"
+                >
+              </div>
+              <p class="text-xs text-neutral-500 text-center mt-2 italic">Certificado Galactic Problem Solver — NASA Space Apps Challenge 2026 (14–15 de noviembre de 2026).</p>
+            </div>
+
+            <div>
+              <div class="w-full bg-[#050505] rounded-xl border border-neutral-800 overflow-hidden hover:border-[var(--cp-border-hover)] hover:shadow-lg hover:shadow-[var(--cp-glow)] transition-all duration-300 group p-2 md:p-4">
+                <img
+                  src="/resources/projects/agrohelper/top-10-finalistas.jpg"
+                  alt="Top 10 Finalistas NASA Space Apps Challenge Tegucigalpa 2026"
+                  class="w-full max-h-[520px] object-contain mx-auto opacity-95 group-hover:opacity-100 group-hover:scale-[1.01] transition-all duration-500"
+                >
+              </div>
+              <p class="text-xs text-neutral-500 text-center mt-2 italic">Top 10 Finalistas Locales (Tegucigalpa 2026) — 4.º lugar: MAGI Runners.</p>
+            </div>
+
+            <div>
+              <div class="w-full bg-[#050505] rounded-xl border border-neutral-800 overflow-hidden hover:border-[var(--cp-border-hover)] hover:shadow-lg hover:shadow-[var(--cp-glow)] transition-all duration-300 group p-2 md:p-4">
+                <img
+                  src="/resources/projects/agrohelper/plataforma-mapa.jpg"
+                  alt="Plataforma AgroHelper — Selección geoespacial de parcela"
+                  class="w-full h-auto object-contain opacity-95 group-hover:opacity-100 group-hover:scale-[1.01] transition-all duration-500"
+                >
+              </div>
+              <p class="text-xs text-neutral-500 text-center mt-2 italic">Plataforma AgroHelper — Selección de región o parcela con integración de NASA POWER, Open-Meteo y FAO EcoCrop.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <a
+            href="https://www.spaceappschallenge.org/2026/find-a-team/magic-runners"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cp-contact-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border text-sm font-medium text-white transition-all duration-200"
+          >
+            Ver página oficial del equipo en NASA Space Apps Challenge
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </div>
+    `
+  },
   // Proyecto para Crefisa
   {
     id: 'Crefisa', // ID único
@@ -6,7 +94,7 @@ export const projects = [
     title: 'Sistema de Gestión Crediticia',
     shortDescription: 'Transformación digital completa: De procesos manuales a un ecosistema digital automatizado.',
     tags: ['PHP - Laravel', 'Node.js API', 'MySQL', 'On-Premise'],
-    image: '/resources/Logo Crefisa.jpg',
+    image: '/resources/projects/crefisa/logo-crefisa.jpg',
     isPrivate: true, // Para mostrar el candado
     stats: {
       value: 'Reducción de tiempos por cliente.',
@@ -61,7 +149,7 @@ export const projects = [
     shortDescription: 'Arquitectura de datos end-to-end. Desde que el sensor parpadea hasta el dashboard de Metabase, evitando Data Swamps en el camino.',
     tags: ['Python', 'FastAPI', 'RedPanda', 'MinIO', 'PostgreSQL', 'Metabase', 'Docker', 'IoT'],
     githubUrl: 'https://github.com/LuisXoo-C/Project-Data-Engineering.git',
-    image: '/resources/Proyecto-sensores.png',
+    image: '/resources/projects/iot-system/proyecto-sensores.png',
     isPrivate: false,
     stats: {
       value: 'Lakehouse',
@@ -117,7 +205,7 @@ export const projects = [
     title: 'Pipeline de Detección de Fraude en Tiempo Real - FinTech',
     shortDescription: 'Arquitectura de datos de grado industrial que simula un ecosistema bancario para la detección de anomalías y patrones de fraude transaccional en sub-segundos.',
     tags: ['Python', 'Apache Kafka', 'Apache Spark', 'MinIO', 'ClickHouse', 'Docker', 'Stream Processing'],
-    image: '/resources/Fraud-Detection/pantalla-1.png',
+    image: '/resources/projects/fraud-detection/pantalla-1.png',
     isPrivate: false,
     githubUrl: 'https://github.com/LuisXoo-C/Fraud-Detection.git',
     stats: {
@@ -171,7 +259,7 @@ export const projects = [
           <div class="space-y-4">
             <div class="w-full bg-[#050505] rounded-xl border border-neutral-800 overflow-hidden hover:border-[var(--cp-border-hover)] hover:shadow-lg hover:shadow-[var(--cp-glow)] transition-all duration-300 group p-2 md:p-4">
               <img 
-                src="/resources/Fraud-Detection/pantalla-1.png" 
+                src="/resources/projects/fraud-detection/pantalla-1.png" 
                 alt="Página 1: Resumen Ejecutivo y Riesgo Estratégico" 
                 class="w-full h-auto object-contain opacity-90 group-hover:opacity-100 group-hover:scale-[1.01] transition-all duration-500"
               >
@@ -180,7 +268,7 @@ export const projects = [
 
             <div class="w-full bg-[#050505] rounded-xl border border-neutral-800 overflow-hidden hover:border-[var(--cp-border-hover)] hover:shadow-lg hover:shadow-[var(--cp-glow)] transition-all duration-300 group p-2 md:p-4 mt-6">
               <img 
-                src="/resources/Fraud-Detection/pantalla-2.png" 
+                src="/resources/projects/fraud-detection/pantalla-2.png" 
                 alt="Página 2: Operaciones de Fraude e Investigación de Alertas" 
                 class="w-full h-auto object-contain opacity-90 group-hover:opacity-100 group-hover:scale-[1.01] transition-all duration-500"
               >
@@ -193,7 +281,7 @@ export const projects = [
           <h4 class="text-[var(--cp-primary-light)] font-bold text-lg mb-4">Arquitectura del Ecosistema</h4>
           <div class="w-full bg-[#050505] rounded-xl border border-neutral-800 overflow-hidden hover:border-[var(--cp-border-hover)] hover:shadow-lg hover:shadow-[var(--cp-glow)] transition-all duration-300 group p-2 md:p-4">
             <img 
-              src="/resources/Fraud-Detection.png" 
+              src="/resources/projects/fraud-detection/arquitectura.png" 
               alt="Diagrama de Arquitectura - Detección de Fraude en Tiempo Real" 
               class="w-full h-auto object-contain opacity-80 group-hover:opacity-100 group-hover:scale-[1.01] transition-all duration-500"
             >
@@ -209,7 +297,7 @@ export const projects = [
     title: 'Sistema para administrar puertos de red',
     shortDescription: 'Sistema que monitorea el tráfico de puertos especificos de la red, con ello logrando conexión y comunicación con cada dispositivo conectado a dicho puerto.',
     tags: ['Python', 'Docker', 'Tkinter', 'Postgres DB', 'UDP/TCP'],
-    image: '/resources/Port-Reader.png',
+    image: '/resources/projects/port-reader/port-reader.png',
     isPrivate: false,
     stats: {
       value: 'Real-time',
@@ -237,7 +325,7 @@ export const projects = [
     title: 'Sistema para administrar puertos de red V2',
     shortDescription: 'Modernizacion del Sistema que monitorea el tráfico de puertos especificos de la red, con ello logrando conexión y comunicación con cada dispositivo conectado a dicho puerto.',
     tags: ['Python', 'Angular', 'UDP/TCP'],
-    image: '/resources/Port-v2.png',
+    image: '/resources/projects/port-reader-v2/port-v2.png',
     isPrivate: false,
     githubUrl: 'https://github.com/LuisXoo-C/Ports-Project-V2.git',
     stats: {
@@ -261,7 +349,7 @@ export const projects = [
         
         <div class="w-full bg-[#050505] rounded-xl border border-neutral-800 overflow-hidden hover:border-[var(--cp-border-hover)] hover:shadow-lg hover:shadow-[var(--cp-glow)] transition-all duration-300 group p-2 md:p-4">
               <img 
-                  src="/resources/Port-v2-dashboard.png" 
+                  src="/resources/projects/port-reader-v2/port-v2-dashboard.png" 
                   alt="Dashboard del sistema." 
                   class="w-full h-auto object-contain opacity-80 group-hover:opacity-100 group-hover:scale-[1.01] transition-all duration-500"
               >
