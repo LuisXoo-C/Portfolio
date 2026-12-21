@@ -1,6 +1,6 @@
 export const experiences = [
   {
-    period: 'Octubre 2026 - Presente',
+    period: 'Octubre 2026 - Presente · 3 meses',
     position: 'Ingeniero de Datos - Oficial ETL',
     company: 'Grupo Ficohsa - OE System',
     description: 'Realizando pipelines de datos para la automatización de procesos y consumo de datos con Microsoft Fabric y Azure Synapse.',
@@ -10,7 +10,7 @@ export const experiences = [
     ],
   },
   {
-    period: 'Mayo 2026 - Presente',
+    period: 'Mayo 2026 - Septiembre 2026 · 5 meses',
     position: 'Ingeniero de datos - Práctica Profesional',
     company: 'Grupo Vesta - Vesta Customs S.A.',
     description: 'Estoy realizando proyectos de ingeniería de datos e ingeniería de software, automatizaciones de procesos, incluyendo ETL, análisis de datos, visualización con Power BI y desarrollo de sistemas para consumo interno.',
@@ -28,7 +28,7 @@ export const experiences = [
     ],
   },
   {
-    period: 'Enero 2026 - Junio 2026',
+    period: 'Enero 2026 - Junio 2026 · 6 meses',
     position: 'Desarrollador de Sistemas - Pasante',
     company: 'Universidad Nacional Autónoma de Honduras (UNAH) - DIPP',
     description: 'Asumí la responsabilidad en la modernización del Sistema de Gestión Acádemica de la Universidad Nacional Autónoma de Honduras. Para de más de 70,000 usuarios.',
@@ -48,7 +48,7 @@ export const experiences = [
     roles: [
       {
         title: 'Desarrollador Principal de IoT & DBA',
-        period: 'Agosto 2024 - Mayo 2025',
+        period: 'Agosto 2024 - Mayo 2025 · 10 meses',
         isPromotion: true,
         description: 'Asumí la responsabilidad total de los desarrollos del núcleo de negocio de la empresa. Desarrollé y migré todos los procesos empíricos hacia estándares de ingeniería de software profesionalizando el ecosistema IoT desde la arquitectura hasta el despliegue final.',
         achievements: [
@@ -60,7 +60,7 @@ export const experiences = [
       },
       {
         title: 'Desarrollador IoT',
-        period: 'Enero 2024 - Julio 2024',
+        period: 'Enero 2024 - Julio 2024 · 7 meses',
         isPromotion: false,
         description: 'Rol inicial en la organización enfocado en desarrollo IoT.',
         achievements: []
